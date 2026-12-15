@@ -41,7 +41,7 @@ const Home = () => {
       const cvUrl = getFileUrl("cvStore", "ASHUTOSH_BAJPAI.pdf");
 
       const link = window.document.createElement("a");
-      link.href = `${cvUrl}?download=Ashutosh_Bajpai_CV.pdf`;
+      link.href = `${cvUrl}?download=Ashutosh_Bajpai_CV_${Date.now()}.pdf`;
       link.download = "ASHUTOSH_BAJPAI.pdf";
 
       window.document.body.appendChild(link);
