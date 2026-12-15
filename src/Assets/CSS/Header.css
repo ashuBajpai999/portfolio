@@ -1,8 +1,15 @@
 .portfolio-header {
-  background: transparent !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(5, 11, 14, 0.78) !important;
   color: #ffffff !important;
   box-shadow: none !important;
-  z-index: 20;
+  border-bottom: 1px solid rgba(55, 216, 232, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 1200 !important;
 }
 
 .header-toolbar {
@@ -36,17 +43,47 @@
 }
 
 .desktop-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 76px;
   color: #aeb8c2;
   text-decoration: none;
   font-size: 0.9rem;
+  font-weight: 500;
   transition:
     color 180ms ease,
     transform 180ms ease;
 }
 
+.desktop-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #37d8e8;
+  box-shadow: 0 0 10px rgba(55, 216, 232, 0.7);
+  transform: translateX(-50%);
+  transition: width 180ms ease;
+}
+
 .desktop-nav-link:hover {
   color: #37d8e8;
   transform: translateY(-1px);
+}
+
+.desktop-nav-link:hover::after {
+  width: 100%;
+}
+
+.desktop-nav-link.active {
+  color: #37d8e8;
+}
+
+.desktop-nav-link.active::after {
+  width: 100%;
 }
 
 .header-avatar {
@@ -59,6 +96,11 @@
 .mobile-menu-button {
   display: none !important;
   color: #ffffff !important;
+}
+
+.mobile-menu-button:hover {
+  color: #37d8e8 !important;
+  background: rgba(55, 216, 232, 0.08) !important;
 }
 
 .mobile-drawer {
@@ -90,14 +132,35 @@
   color: #37d8e8;
 }
 
+.mobile-navigation-list {
+  padding-top: 0 !important;
+}
+
 .mobile-nav-link {
+  position: relative;
+  min-height: 56px;
   padding: 1rem 1.5rem !important;
   color: #d8e0e6 !important;
+  border-left: 2px solid transparent;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
 }
 
 .mobile-nav-link:hover {
   background: rgba(55, 216, 232, 0.08) !important;
   color: #37d8e8 !important;
+}
+
+.mobile-nav-link.active {
+  color: #37d8e8 !important;
+  background: rgba(55, 216, 232, 0.08) !important;
+  border-left-color: #37d8e8;
+}
+
+.mobile-nav-link.active .MuiListItemText-primary {
+  font-weight: 700;
 }
 
 .menu-label > span {
@@ -123,5 +186,26 @@
   .portfolio-brand {
     flex: 1;
     text-align: center;
+  }
+}
+
+@media (max-width: 599.95px) {
+  .header-toolbar {
+    min-height: 68px !important;
+    padding-inline: 0.75rem !important;
+  }
+
+  .portfolio-brand {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  .header-avatar {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .mobile-menu-button {
+    padding: 8px !important;
   }
 }

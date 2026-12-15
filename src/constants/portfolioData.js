@@ -2,16 +2,24 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import dotnetcoreicon from "devicon/icons/dotnetcore/dotnetcore-original.svg";
 import csharpicon from "devicon/icons/csharp/csharp-original.svg";
+import dotnetcoreicon from "devicon/icons/dotnetcore/dotnetcore-original.svg";
+import giticon from "devicon/icons/git/git-original.svg";
+import javascripticon from "devicon/icons/javascript/javascript-original.svg";
+import muiicon from "devicon/icons/materialui/materialui-original.svg";
+import postgresqlicon from "devicon/icons/postgresql/postgresql-original.svg";
+import postmanicon from "devicon/icons/postman/postman-original.svg";
 import reacticon from "devicon/icons/react/react-original.svg";
 import reduxicon from "devicon/icons/redux/redux-original.svg";
-import muiicon from "devicon/icons/materialui/materialui-original.svg";
-import javascripticon from "devicon/icons/javascript/javascript-original.svg";
-import postmanicon from "devicon/icons/postman/postman-original.svg";
-import postgresqlicon from "devicon/icons/postgresql/postgresql-original.svg";
-import giticon from "devicon/icons/git/git-original.svg";
-import { borderRadius } from "@mui/system";
+import tortoiseIcon from "devicon/icons/tortoisegit/tortoisegit-original.svg";
+import html5Icon from "devicon/icons/html5/html5-original.svg";
+import css3Icon from "devicon/icons/css3/css3-original.svg";
+import firebirdSQLIcon from "devicon/icons/firebird/firebird-original.svg";
+import nginxIcon from "devicon/icons/nginx/nginx-original.svg";
+import redisIcon from "devicon/icons/redis/redis-original.svg";
+import vsCodeIcon from "devicon/icons/vscode/vscode-original.svg";
+import visualStudioIcon from "devicon/icons/visualstudio/visualstudio-original.svg";
+import dbeaverIcon from "devicon/icons/dbeaver/dbeaver-original.svg";
 
 export const NAV_ITEMS = [
   { label: "Home", href: "#home" },
@@ -22,43 +30,24 @@ export const NAV_ITEMS = [
 ];
 
 export const TECH_STACK = [
-  {
-    label: "ASP.NET Core",
-    icon: dotnetcoreicon,
-  },
-  {
-    label: "C#",
-    icon: csharpicon,
-  },
-  {
-    label: "React.js",
-    icon: reacticon,
-  },
-  {
-    label: "Redux",
-    icon: reduxicon,
-  },
-  {
-    label: "JavaScript",
-    icon: javascripticon,
-    css: { borderRadius: "20%" },
-  },
-  {
-    label: "Postman",
-    icon: postmanicon,
-  },
-  {
-    label: "PostgreSQL",
-    icon: postgresqlicon,
-  },
-  {
-    label: "GIT",
-    icon: giticon,
-  },
-  {
-    label: "Material UI",
-    icon: muiicon,
-  },
+  { label: "ASP.NET Core", icon: dotnetcoreicon },
+  { label: "C#", icon: csharpicon },
+  { label: "React.js", icon: reacticon },
+  { label: "Redux", icon: reduxicon },
+  { label: "JavaScript", icon: javascripticon, css: { borderRadius: "20%" } },
+  { label: "HTML5", icon: html5Icon },
+  { label: "CSS3", icon: css3Icon },
+  { label: "Postman", icon: postmanicon },
+  { label: "PostgreSQL", icon: postgresqlicon },
+  { label: "FirebirdSQL", icon: firebirdSQLIcon },
+  { label: "DBeaver", icon: dbeaverIcon },
+  { label: "GIT", icon: giticon },
+  { label: "TortoiseSVN", icon: tortoiseIcon },
+  { label: "Material UI", icon: muiicon },
+  { label: "Nginx", icon: nginxIcon },
+  { label: "Redis", icon: redisIcon },
+  { label: "Visual Studio Code", icon: vsCodeIcon },
+  { label: "Visual Studio", icon: visualStudioIcon },
 ];
 
 export const SOCIAL_LINKS = [

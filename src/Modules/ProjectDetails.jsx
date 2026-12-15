@@ -50,7 +50,7 @@ const ProjectDetails = () => {
     <Grid
       container
       id="project"
-      spacing={2}
+      rowSpacing={2}
       sx={{
         background: {
           md: "linear-gradient(90deg, #7FFFD4 0%, #BFFFEA 25%, #AFFFE4 50%, #fff 75%)",

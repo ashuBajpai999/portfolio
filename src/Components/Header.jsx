@@ -10,22 +10,51 @@ import {
   ListItemButton,
   ListItemText,
   Toolbar,
+  Typography,
 } from "@mui/material";
-import Typography from "@mui/material/Typography";
-import { useState } from "react";
-import "../App.css";
+import { useEffect, useState } from "react";
 import "../Assets/CSS/Header.css";
 import dp from "../Assets/Images/ashutosh.webp";
 import { NAV_ITEMS } from "../constants/portfolioData";
 
 const Header = (props) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 180;
+
+      let currentSection = "#home";
+
+      NAV_ITEMS.forEach((item) => {
+        const section = document.querySelector(item.href);
+
+        if (
+          section &&
+          section.getBoundingClientRect().top + window.scrollY <= scrollPosition
+        ) {
+          currentSection = item.href;
+        }
+      });
+
+      setActiveSection(currentSection);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const toggleDrawer = () => {
     setMobileOpen((prevState) => !prevState);
   };
 
-  const handleNavigation = () => {
+  const handleNavigation = (href) => {
+    setActiveSection(href);
     setMobileOpen(false);
   };
 
@@ -34,7 +63,7 @@ const Header = (props) => {
       <AppBar
         className="portfolio-header"
         component="header"
-        position="absolute"
+        position="fixed"
         elevation={0}
       >
         <Toolbar className="header-toolbar">
@@ -53,22 +82,28 @@ const Header = (props) => {
             href="#home"
             className="portfolio-brand"
             aria-label="Ashutosh Bajpai Home"
+            onClick={() => handleNavigation("#home")}
           >
             ASHUTOSH <span>BAJPAI</span>
           </Typography>
 
           {/* Desktop Navigation */}
           <Box component="nav" className="desktop-navigation">
-            {NAV_ITEMS.map((item) => (
-              <Typography
-                key={item.href}
-                component="a"
-                href={item.href}
-                className="desktop-nav-link"
-              >
-                {item.label}
-              </Typography>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.href;
+              return (
+                <Typography
+                  key={item.href}
+                  component="a"
+                  href={item.href}
+                  className={`desktop-nav-link ${isActive ? "active" : ""}`}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => handleNavigation(item.href)}
+                >
+                  {item.label}
+                </Typography>
+              );
+            })}
           </Box>
 
           {/* Profile */}
@@ -99,18 +134,21 @@ const Header = (props) => {
             <CloseIcon />
           </IconButton>
         </Box>
-        <List>
-          {NAV_ITEMS.map((item) => (
-            <ListItemButton
-              key={item.href}
-              component="a"
-              href={item.href}
-              onClick={handleNavigation}
-              className="mobile-nav-link"
-            >
-              <ListItemText primary={item.label} className="menu-label" />
-            </ListItemButton>
-          ))}
+        <List className="mobile-navigation-list">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.href;
+            return (
+              <ListItemButton
+                key={item.href}
+                component="a"
+                href={item.href}
+                onClick={() => handleNavigation(item.href)}
+                className={`mobile-nav-link ${isActive ? "active" : ""}`}
+              >
+                <ListItemText primary={item.label} className="menu-label" />
+              </ListItemButton>
+            );
+          })}
         </List>
       </Drawer>
     </>
