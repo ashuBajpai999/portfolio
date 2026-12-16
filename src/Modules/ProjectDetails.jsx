@@ -1,135 +1,122 @@
-import Link from "@mui/material/Link";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import CardMedia from "@mui/material/CardMedia";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
-import { useCallback } from "react";
-import "../App.css";
+import { Box, Typography, Card, CardMedia, Chip } from "@mui/material";
+import LaunchRoundedIcon from "@mui/icons-material/LaunchRounded";
+import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+
+import "../Assets/CSS/Projects.css";
+
 import AshutoshCard from "../Assets/Images/AshutoshCard.webp";
 import FitnessCard from "../Assets/Images/FitnessClub.webp";
 import MygstCafeCard from "../Assets/Images/myGSTcafe.webp";
 
+const projects = [
+  {
+    id: "mygst",
+    image: MygstCafeCard,
+    title: "myGSTcafe",
+    category: "Web Application",
+    description:
+      "Offline GST return filing software that simplifies GST calculations, Excel data uploads and one-click reconciliation.",
+    technologies: ["React JS", "JavaScript", "Material UI"],
+    link: "https://books.mygstcafe.com/",
+  },
+  {
+    id: "fitness",
+    image: FitnessCard,
+    title: "Fitness Club",
+    category: "Responsive Website",
+    description:
+      "A modern fitness and gym website featuring energetic visuals, responsive layouts and user-friendly navigation.",
+    technologies: ["HTML5", "CSS3", "JavaScript"],
+    link: "https://ashubajpai999.github.io/fitnessClub/",
+  },
+  {
+    id: "portfolio",
+    image: AshutoshCard,
+    title: "Portfolio",
+    category: "Personal Portfolio",
+    description:
+      "A personal portfolio showcasing modern UI design, responsive layouts, animations and interactive experiences.",
+    technologies: ["React JS", "MUI", "CSS3"],
+    link: "https://ashubajpai999.github.io/portfolio/",
+  },
+];
+
 const ProjectDetails = () => {
-  const imageList = [
-    {
-      path: MygstCafeCard,
-      id: "mygstCard",
-      headingColor: "#5DB7FE",
-      descriptionColor: "black",
-      heading: "myGSTcafe",
-      link: "https://books.mygstcafe.com/",
-      description:
-        "MyGSTcafe is the easiest Offline GST Return Filing Software. It helps to automate many calculations regarding the GST and file accurate returns. It can upload data from your excel sheets. It provides the one-click reconciliation facility. Presently I'm working on this project to develop the UI and create functioning between components",
-    },
-    {
-      path: FitnessCard,
-      id: "fitnessCard",
-      headingColor: "#FFD700",
-      descriptionColor: "black",
-      heading: "Fitness Club",
-      link: "https://ashubajpai999.github.io/fitnessClub/",
-      description:
-        "This gym website is designed to motivate and engage fitness enthusiasts through a clean, modern, and energetic interface. With smooth visuals and user-friendly navigation, it creates a high-impact experience that reflects strength and dedication. Whether you're a beginner or a pro, the platform is built to inspire action and help users stay connected to their fitness goals.",
-    },
-    {
-      path: AshutoshCard,
-      id: "profileCard",
-      headingColor: "#96695E",
-      descriptionColor: "#000000",
-      heading: "Portfolio",
-      link: "https://ashubajpai999.github.io/portfolio/",
-      description:
-        "This portfolio is a reflection of my creativity and passion for design, combining modern aesthetics, smooth animations, and real-time features to deliver a professional and engaging user experience. Every section is crafted to leave a lasting impression while keeping things simple, elegant, and easy to explore.",
-    },
-  ];
-  const redirect = useCallback((data) => {
-    window.open(data.link, "_blank");
-  }, []);
   return (
-    <Grid
-      container
-      id="project"
-      rowSpacing={2}
-      sx={{
-        background: {
-          md: "linear-gradient(90deg, #7FFFD4 0%, #BFFFEA 25%, #AFFFE4 50%, #fff 75%)",
-          xs: "linear-gradient(90deg, #d8faee 30%, #b2fde4 60%, #7FFFD4 100%)",
-          sm: "linear-gradient(90deg, #d8faee 30%, #b2fde4 60%, #7FFFD4 100%)",
-        },
-      }}
-    >
-      <Grid size={{ md: 12, xs: 12, sm: 12 }}>
-        <Typography
-          sx={{
-            textAlign: "center",
-            mt: 1,
-          }}
-          variant="h4"
-        >
-          Project Details
-        </Typography>
-      </Grid>
-      <Grid size={{ md: 12, xs: 12, sm: 12 }}>
-        <Grid
-          container
-          spacing={2}
-          columnGap={1}
-          justifyContent="center"
-          marginBottom={2}
-        >
-          {imageList.map((data, index) => {
-            return (
-              <Grid size={{ md: 3.5, xs: 12, sm: 5.843 }} key={index}>
-                <Card
-                  sx={{
-                    mr: { md: "1em", xs: "3em", sm: "1em" },
-                    ml: { md: "1em", xs: "3em", sm: "1em" },
-                  }}
+    <Box component="section" id="project" className="projects-section">
+      <Box className="projects-container">
+        {/* Section Heading */}
+        <Box className="projects-heading">
+          <Typography className="projects-eyebrow">
+            <span />
+            SELECTED WORK
+          </Typography>
+
+          <Typography component="h2" className="projects-title">
+            Projects <span>That I've Built</span>
+          </Typography>
+
+          <Typography className="projects-subtitle">
+            A showcase of my selected work and practical web experiences.
+          </Typography>
+        </Box>
+
+        {/* Project Cards */}
+        <Box className="projects-grid">
+          {projects.map((project) => (
+            <Card className="project-card" key={project.id}>
+              <Box className="project-image-wrapper">
+                <CardMedia
+                  component="img"
+                  image={project.image}
+                  alt={project.title}
+                  className="project-image"
+                />
+
+                <Box className="project-image-overlay" />
+              </Box>
+
+              <Box className="project-card-content">
+                <Box className="project-category">
+                  <CodeRoundedIcon />
+                  <Typography>{project.category}</Typography>
+                </Box>
+
+                <Typography component="h3" className="project-card-title">
+                  {project.title}
+                </Typography>
+
+                <Typography className="project-description">
+                  {project.description}
+                </Typography>
+
+                <Box className="project-technologies">
+                  {project.technologies.map((technology) => (
+                    <Chip
+                      key={technology}
+                      label={technology}
+                      className="project-tech-chip"
+                    />
+                  ))}
+                </Box>
+
+                <Box
+                  component="a"
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link"
+                  aria-label={`View ${project.title} project`}
                 >
-                  <CardMedia
-                    image={data.path}
-                    title="Click Me"
-                    sx={{
-                      cursor: "pointer",
-                      aspectRatio: 1,
-                    }}
-                    onClick={() => {
-                      redirect(data);
-                    }}
-                  ></CardMedia>
-                  <CardContent
-                    sx={{
-                      height: { md: "20em", xs: "0", sm: "20rem" },
-                    }}
-                    className="projectContent"
-                  >
-                    <Link
-                      variant="h5"
-                      color={data.headingColor}
-                      underline="hover"
-                      sx={{ cursor: "pointer" }}
-                      href={data.link}
-                      target="_blank"
-                    >
-                      {data.heading}
-                    </Link>
-                    <Typography
-                      fontSize="1.1rem"
-                      color={data.descriptionColor}
-                      fontStyle="oblique"
-                      textAlign="justify"
-                    >
-                      {data.description}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-            );
-          })}
-        </Grid>
-      </Grid>
-    </Grid>
+                  View Project
+                  <LaunchRoundedIcon />
+                </Box>
+              </Box>
+            </Card>
+          ))}
+        </Box>
+      </Box>
+    </Box>
   );
 };
 

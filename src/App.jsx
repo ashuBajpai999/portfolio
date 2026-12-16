@@ -22,34 +22,9 @@ function App() {
         </Grid>
       </Grid>
       <About />
-      <Divider
-        sx={{
-          height: "1px",
-          backgroundColor: "lightGrey",
-        }}
-      />
       <ProjectDetails />
-      <Divider
-        sx={{
-          height: "1px",
-          backgroundColor: "lightGrey",
-        }}
-      />
       <Qualification />
-      <Divider
-        sx={{
-          height: "1px",
-          backgroundColor: "lightGrey",
-        }}
-      />
       <Skills />
-      <Divider
-        sx={{
-          height: "1px",
-          backgroundColor: "lightGrey",
-        }}
-      />
-
       <Footer />
     </Fragment>
   );

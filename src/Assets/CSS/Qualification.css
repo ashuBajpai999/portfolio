@@ -1,0 +1,323 @@
+/* ===================================
+   QUALIFICATION SECTION
+=================================== */
+
+.qualification-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(0, 220, 240, 0.055),
+      transparent 55%
+    ),
+    #050b0e;
+
+  color: #fff;
+  scroll-margin-top: 80px;
+}
+
+.qualification-container {
+  width: min(100% - 2rem, 1200px);
+  margin: auto;
+  padding: 3.5rem 0 4rem;
+}
+
+/* ===================================
+   HEADING
+=================================== */
+
+.qualification-heading {
+  margin-bottom: 4rem;
+}
+
+.qualification-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 13px;
+  margin-bottom: 15px !important;
+
+  color: #37d8e8;
+  border: 1px solid rgba(55, 216, 232, 0.4);
+  border-radius: 30px;
+
+  background: rgba(55, 216, 232, 0.05);
+
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px;
+}
+
+.qualification-eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #37d8e8;
+  box-shadow: 0 0 10px #37d8e8;
+}
+
+.qualification-title {
+  color: #fff;
+  font-size: clamp(32px, 4vw, 48px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+
+.qualification-title span {
+  color: #37d8e8;
+}
+
+.qualification-subtitle {
+  margin-top: 10px !important;
+  color: #aeb8c2;
+  font-size: 14px !important;
+}
+
+/* ===================================
+   TIMELINE
+=================================== */
+
+.qualification-timeline {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  padding-top: 15px;
+}
+
+/* Horizontal glowing line */
+
+.timeline-line {
+  position: absolute;
+
+  top: 0;
+  left: 10%;
+  right: 10%;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00d9ec 15%,
+    #00d9ec 85%,
+    transparent
+  );
+
+  box-shadow: 0 0 10px #00d9ec;
+}
+
+/* ===================================
+   TIMELINE ITEM
+=================================== */
+
+.qualification-item {
+  position: relative;
+  min-width: 0;
+  padding-top: 24px;
+}
+
+/* Circular node */
+
+.timeline-node {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+
+  width: 20px;
+  height: 20px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 3px solid #00d9ec;
+  border-radius: 50%;
+
+  background: #050b0e;
+
+  box-shadow:
+    0 0 8px #00d9ec,
+    0 0 18px rgba(0, 217, 236, 0.5);
+
+  z-index: 2;
+}
+
+/* Vertical connector */
+
+.timeline-node::after {
+  content: "";
+
+  position: absolute;
+  top: 20px;
+  left: 50%;
+
+  width: 1px;
+  height: 14px;
+
+  transform: translateX(-50%);
+
+  background: #00d9ec;
+  box-shadow: 0 0 7px #00d9ec;
+}
+
+/* ===================================
+   QUALIFICATION CARD
+=================================== */
+
+.qualification-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 152px;
+
+  padding: 16px 10px 24px;
+
+  text-align: center;
+
+  border: 1px solid rgba(0, 217, 236, 0.65);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(8, 29, 35, 0.85),
+    rgba(4, 15, 19, 0.96)
+  );
+
+  box-shadow:
+    0 0 6px rgba(0, 217, 236, 0.28),
+    0 0 16px rgba(0, 217, 236, 0.13),
+    inset 0 0 12px rgba(0, 217, 236, 0.035);
+}
+
+/* ===================================
+   ICON
+=================================== */
+
+.qualification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 8px;
+
+  color: #00d9ec;
+}
+
+.qualification-icon svg {
+  font-size: 32px;
+  filter: drop-shadow(0 0 5px rgba(0, 217, 236, 0.5));
+}
+
+/* ===================================
+   TEXT
+=================================== */
+
+.qualification-degree {
+  margin-bottom: 5px !important;
+
+  color: #fff;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+.qualification-college {
+  color: #d1dce0;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.qualification-year {
+  margin-top: 3px !important;
+
+  color: #d1dce0;
+  font-size: 12px !important;
+}
+
+/* ===================================
+   BADGE
+=================================== */
+
+.qualification-badge {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 3px 12px;
+
+  color: #00d9ec;
+  border: 1px solid #00d9ec;
+  border-radius: 20px;
+
+  background: #050b0e;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  box-shadow: 0 0 8px rgba(0, 217, 236, 0.2);
+}
+
+/* ===================================
+   TABLET
+=================================== */
+
+@media (max-width: 850px) {
+  .qualification-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 35px;
+  }
+
+  .timeline-line {
+    display: none;
+  }
+
+  .qualification-item {
+    padding-top: 24px;
+  }
+
+  .timeline-node {
+    top: -12px;
+  }
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 500px) {
+  .qualification-container {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .qualification-heading {
+    margin-bottom: 3rem;
+  }
+
+  .qualification-timeline {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 10px;
+  }
+
+  .qualification-item {
+    padding-top: 24px;
+  }
+
+  .qualification-card {
+    min-height: 155px;
+  }
+}

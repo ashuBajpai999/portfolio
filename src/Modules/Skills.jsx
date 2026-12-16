@@ -1,75 +1,133 @@
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
+import { Box, Typography } from "@mui/material";
+
+import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+import StorageRoundedIcon from "@mui/icons-material/StorageRounded";
+import DataObjectRoundedIcon from "@mui/icons-material/DataObjectRounded";
+import BuildRoundedIcon from "@mui/icons-material/BuildRounded";
+
+import "../Assets/CSS/Skills.css";
+
+const skillCategories = [
+  {
+    id: "frontend",
+    title: "Frontend",
+    icon: <CodeRoundedIcon />,
+    skills: [
+      { name: "React.js", percentage: 90 },
+      { name: "JavaScript", percentage: 90 },
+      { name: "HTML5", percentage: 95 },
+      { name: "CSS3", percentage: 90 },
+      { name: "Redux Toolkit", percentage: 85 },
+      { name: "React Router", percentage: 85 },
+      { name: "Material UI", percentage: 90 },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend",
+    icon: <StorageRoundedIcon />,
+    skills: [
+      { name: "C#", percentage: 90 },
+      { name: "ASP.NET Core", percentage: 90 },
+      { name: ".NET Framework", percentage: 90 },
+      { name: "Java (Basic)", percentage: 65 },
+      { name: "Java Advanced (Basic)", percentage: 55 },
+    ],
+  },
+  {
+    id: "database",
+    title: "Database & Services",
+    icon: <DataObjectRoundedIcon />,
+    skills: [
+      { name: "PostgreSQL", percentage: 85 },
+      { name: "FirebirdSQL", percentage: 85 },
+      { name: "Firebase", percentage: 50 },
+      { name: "Redis", percentage: 75 },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tools & Workflow",
+    icon: <BuildRoundedIcon />,
+    skills: [
+      { name: "Git", percentage: 90 },
+      { name: "GitHub", percentage: 90 },
+      { name: "TortoiseSVN", percentage: 85 },
+      { name: "Postman", percentage: 90 },
+      { name: "DBeaver", percentage: 75 },
+      { name: "Nginx", percentage: 55 },
+      { name: "Visual Studio", percentage: 90 },
+      { name: "VS Code", percentage: 90 },
+    ],
+  },
+];
 
 const Skills = () => {
   return (
-    <Grid
-      container
-      sx={{
-        backgroundColor: "lightcyan",
-      }}
-      id="skills"
-    >
-      <Grid size={{ md: 12, xs: 12, sm: 12 }}>
-        <Typography
-          variant="h4"
-          sx={{ textAlign: "center", textDecoration: "underline", mt: 2 }}
-        >
-          My Skills
-        </Typography>
-      </Grid>
-      <Grid
-        size={{ md: 12, xs: 12, sm: 12 }}
-        className="skills"
-        sx={{ ml: { md: "10vw", xs: 0 }, mr: { md: "10vw", xs: 3 } }}
-      >
-        <ul>
-          <li>
-            Core knowladge of <span> Java</span> and basic knowladge of
-            <span> Java Advance.</span>
-          </li>
-          <li>
-            Working Experience in <span>C#</span> with
-            <span> .NET Framework.</span>
-          </li>
-          <li>
-            Experience in handling queries in <span>PostgreSQL</span> and
-            <span> FirebirdSQL.</span>
-          </li>
-          <li>
-            Experience in using <span> MUI - Material UI</span> for creating
-            responsive UI.
-          </li>
-          <li>
-            Working experience in <span> Git</span> & <span> Github</span> and
-            has a solid understanding of version control.
-          </li>
-          <li>
-            Skilled in using <span> Redux Toolkit</span> and
-            <span> React Router</span> to build scalable and robust web
-            applictions.
-          </li>
-          <li>
-            Proficient in UI developement using front-end technologies like
-            <span> HTML5, CSS3, JavaScript, ReactJS.</span>
-          </li>
-          <li>
-            Utilized <span>Tortoise SVN</span> for version control, managing
-            commits and updates to ensure seamless team collaboration and code
-            integrity.
-          </li>
-          <li>
-            Ability to work in fast-paced and dynamic environment, and meet
-            close deadlines under any given environment to deliver quality
-            product.
-          </li>
-          <li>
-            Motivated and dedicated professional open to learn new technologies
-            and accept challenges to meet or exceed company standards.
-          </li>
-        </ul>
-      </Grid>
-    </Grid>
+    <Box component="section" id="skills" className="skills-section">
+      <Box className="skills-container">
+        {/* Section Heading */}
+        <Box className="skills-heading">
+          <Typography className="skills-eyebrow">
+            <span />
+            TECHNICAL TOOLKIT
+          </Typography>
+
+          <Typography component="h2" className="skills-title">
+            Skills & <span>Technologies</span>
+          </Typography>
+
+          <Typography className="skills-subtitle">
+            Tools and technologies I use to build modern web applications.
+          </Typography>
+        </Box>
+
+        {/* Skills Grid */}
+        <Box className="skills-grid">
+          {skillCategories.map((category) => (
+            <Box className="skill-category-card" key={category.id}>
+              {/* Left Icon Area */}
+              <Box className="skill-category-icon">{category.icon}</Box>
+
+              {/* Vertical Separator */}
+              <Box className="skill-category-divider" />
+
+              {/* Right Skills Area */}
+              <Box className="skill-category-content">
+                <Typography component="h3" className="skill-category-title">
+                  {category.title}
+                </Typography>
+
+                <Box className="individual-skills">
+                  {category.skills.map((skill) => (
+                    <Box className="individual-skill" key={skill.name}>
+                      <Box className="individual-skill-info">
+                        <Typography className="individual-skill-name">
+                          {skill.name}
+                        </Typography>
+
+                        <Typography className="individual-skill-percentage">
+                          {skill.percentage}%
+                        </Typography>
+                      </Box>
+
+                      <Box className="skill-progress-track">
+                        <Box
+                          className="skill-progress-fill"
+                          style={{
+                            width: `${skill.percentage}%`,
+                          }}
+                        />
+                      </Box>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+    </Box>
   );
 };
 
