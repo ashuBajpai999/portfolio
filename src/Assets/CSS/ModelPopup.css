@@ -1,0 +1,964 @@
+/* =====================================================
+   MODEL POPUP - PREMIUM NEON DESIGN
+   Fully Responsive | No Hover Effects
+===================================================== */
+
+/* =====================================================
+   GLOBAL MODAL FOUNDATION
+===================================================== */
+
+.contact-modal-backdrop {
+  background: rgba(0, 5, 9, 0.88) !important;
+
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.contact-modal-paper {
+  width: min(1050px, calc(50% - 32px)) !important;
+  max-width: 1050px !important;
+
+  max-height: calc(90dvh) !important;
+
+  /* margin: 8px !important; */
+
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+
+  background: transparent !important;
+
+  box-shadow: none !important;
+}
+
+/* =====================================================
+   MAIN MODAL CONTAINER
+===================================================== */
+
+.contact-modal {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: clamp(10px, 2vw, 25px);
+
+  overflow: visible;
+
+  border: 2px solid #00e5f5;
+
+  border-radius: clamp(18px, 3vw, 40px);
+
+  background:
+    radial-gradient(
+      ellipse at 15% 15%,
+      rgba(0, 229, 245, 0.13),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 90% 85%,
+      rgba(99, 50, 255, 0.1),
+      transparent 40%
+    ),
+    linear-gradient(145deg, #041b22, #020d12 55%, #03131d);
+
+  color: white;
+}
+
+.contact-modal,
+.contact-modal * {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   GLASS REFLECTION
+===================================================== */
+
+.contact-modal::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+  z-index: -1;
+
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.035),
+    transparent 35%
+  );
+}
+
+/* =====================================================
+   BORDER HOTSPOTS
+===================================================== */
+
+.modal-border-effects {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+  z-index: 5;
+}
+
+.modal-spark {
+  position: absolute;
+
+  display: block;
+
+  border-radius: 100%;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 1px 1px #ffffff,
+    0 0 8px 2px #00f5ff,
+    0 0 18px 3px rgba(0, 229, 245, 0.85),
+    0 0 35px 5px rgba(0, 229, 245, 0.4);
+}
+
+/* Top edge */
+
+.spark-1 {
+  top: -1px;
+  left: 30%;
+
+  width: clamp(15px, 3vw, 30px);
+}
+
+.spark-2 {
+  top: -1px;
+  right: 8%;
+
+  width: clamp(20px, 4vw, 45px);
+  /* height: 3px; */
+}
+
+/* Left edge */
+
+.spark-3 {
+  top: 50%;
+  left: -1px;
+
+  /* width: 4px; */
+  height: clamp(20px, 4vw, 35px);
+}
+
+/* Bottom edge */
+
+.spark-4 {
+  bottom: -1px;
+  left: 45%;
+
+  width: clamp(18px, 3.5vw, 35px);
+  /* height: 4px; */
+}
+
+.spark-5 {
+  bottom: -1px;
+  right: 15%;
+
+  width: clamp(20px, 4vw, 40px);
+  /* height: 4px; */
+}
+
+/* Right edge */
+
+.spark-6 {
+  top: 35%;
+  right: -1px;
+
+  /* width: 4px; */
+  height: clamp(20px, 4vw, 40px);
+
+  box-shadow:
+    0 0 3px 2px #ffffff,
+    0 0 9px 4px #8b50ff,
+    0 0 20px 8px rgba(139, 80, 255, 0.6);
+}
+
+.spark-7 {
+  bottom: 12%;
+  left: -1px;
+
+  /* width: 4px; */
+  height: 28px;
+}
+
+.spark-8 {
+  top: 8%;
+  right: -1px;
+
+  /* width: 4px; */
+  height: 25px;
+}
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.modal-close-button {
+  position: absolute;
+
+  top: clamp(8px, 1.5vw, 16px);
+  right: clamp(8px, 1.5vw, 16px);
+
+  z-index: 10;
+
+  width: clamp(36px, 5vw, 40px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  color: #00e5f5;
+
+  border: 2px solid #00e5f5;
+  border-radius: 50%;
+
+  background: #03141b;
+
+  box-shadow:
+    0 0 8px #00e5f5,
+    0 0 20px rgba(0, 229, 245, 0.65),
+    inset 0 0 12px rgba(0, 229, 245, 0.15);
+
+  cursor: pointer;
+}
+
+.modal-close-button svg {
+  font-size: clamp(18px, 3vw, 22px);
+
+  filter: drop-shadow(0 0 5px #00e5f5);
+}
+
+/* =====================================================
+   HEADER SECTION
+===================================================== */
+
+.modal-header {
+  display: grid;
+
+  grid-template-columns:
+    clamp(75px, 14vw, 80px)
+    2px
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: clamp(10px, 2.5vw, 28px);
+
+  margin-bottom: clamp(15px, 3vw, 20px);
+
+  padding-right: clamp(35px, 5vw, 65px);
+}
+
+/* WhatsApp Orbit */
+
+.modal-header-icon {
+  width: 100%;
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+}
+
+.modal-whatsapp-orbit {
+  position: relative;
+
+  width: clamp(48px, 9vw, 50px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  color: white;
+
+  border: 4px solid #00e5f5;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, #20cb45, #078d2e);
+
+  box-shadow:
+    0 0 10px #00e5f5,
+    0 0 25px rgba(0, 229, 245, 0.55),
+    inset 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.modal-whatsapp-orbit::before {
+  content: "";
+
+  position: absolute;
+  inset: -13px;
+
+  border: 2px solid rgba(0, 229, 245, 0.7);
+
+  border-radius: 50%;
+}
+
+.modal-whatsapp-orbit::after {
+  content: "";
+
+  position: absolute;
+  inset: -21px;
+
+  border: 2px solid rgba(0, 229, 245, 0.4);
+
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+
+  border-radius: 50%;
+}
+
+.modal-whatsapp-orbit svg {
+  font-size: clamp(17px, 5vw, 40px);
+
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+/* Header vertical divider */
+
+.modal-header-divider {
+  width: 1px;
+
+  height: clamp(25px, 10vw, 50px);
+
+  background: #00e5f5;
+
+  box-shadow:
+    0 0 8px #00e5f5,
+    0 0 18px rgba(0, 229, 245, 0.5);
+}
+
+/* Header content */
+
+.modal-header-content {
+  min-width: 0;
+}
+
+.modal-header-content h2 {
+  margin: 0 0 8px;
+
+  color: #ffffff;
+
+  font-size: clamp(12px, 4.5vw, 20px);
+
+  font-weight: 850;
+
+  line-height: 1.15;
+
+  overflow-wrap: anywhere;
+}
+
+.modal-header-content h2 span {
+  color: #00e5f5;
+
+  text-shadow: 0 0 10px rgba(0, 229, 245, 0.5);
+}
+
+.modal-header-content p {
+  margin: 0;
+
+  color: #c4e0e8;
+
+  font-size: clamp(9px, 1.8vw, 14px);
+
+  line-height: 1.5;
+}
+
+/* =====================================================
+   SECTION DIVIDER
+===================================================== */
+
+.modal-section-divider {
+  position: relative;
+
+  width: 100%;
+  height: 2px;
+
+  margin: clamp(16px, 3vw, 20px) 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00e5f5 12%,
+    #00e5f5 88%,
+    transparent
+  );
+
+  box-shadow:
+    0 0 7px #00e5f5,
+    0 0 16px rgba(0, 229, 245, 0.5);
+}
+
+.modal-section-divider span {
+  position: absolute;
+
+  top: 50%;
+
+  width: clamp(15px, 3vw, 28px);
+  /* height: 4px; */
+
+  transform: translateY(-50%);
+
+  border-radius: 100%;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 5px 1px #ffffff,
+    0 0 32px 2px #00e5f5,
+    0 0 25px 4px rgba(0, 229, 245, 0.65);
+}
+
+.modal-section-divider span:nth-child(1) {
+  left: 25%;
+}
+
+.modal-section-divider span:nth-child(2) {
+  left: 50%;
+}
+
+.modal-section-divider span:nth-child(3) {
+  right: 25%;
+}
+
+/* =====================================================
+   CONTACT OPTIONS GRID
+===================================================== */
+
+.modal-options {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: clamp(12px, 2vw, 20px);
+}
+
+/* =====================================================
+   CONTACT CARDS
+===================================================== */
+
+.modal-option-card {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  min-height: clamp(180px, 29vw, 200px);
+
+  padding: clamp(12px, 2.5vw, 15px);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #00e5f5;
+
+  border-radius: clamp(15px, 2.5vw, 25px);
+
+  background: linear-gradient(
+    145deg,
+    rgba(0, 229, 245, 0.08),
+    rgba(1, 12, 18, 0.8)
+  );
+
+  box-shadow:
+    0 0 9px rgba(0, 229, 245, 0.25),
+    inset 0 0 18px rgba(0, 229, 245, 0.08);
+}
+
+/* Bright card bottom hotspot */
+
+.modal-option-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 30%;
+  bottom: -1px;
+
+  width: 40%;
+  /* height: 5px; */
+
+  border-radius: 100%;
+
+  /* background: white; */
+
+  box-shadow:
+    0 0 6px 1px white,
+    0 0 14px 2px #00e5f5,
+    0 0 25px 4px rgba(0, 229, 245, 0.6);
+
+  pointer-events: none;
+
+  z-index: 3;
+}
+
+/* =====================================================
+   CONTACT ICONS
+===================================================== */
+
+.modal-option-icon {
+  width: clamp(20px, 9vw, 50px);
+
+  aspect-ratio: 1;
+
+  margin-bottom: clamp(5px, 2vw, 5px);
+
+  display: grid;
+  place-items: center;
+
+  border: 3px solid #00e5f5;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 9px #00e5f5,
+    0 0 22px rgba(0, 229, 245, 0.55),
+    inset 0 0 12px rgba(0, 229, 245, 0.15);
+}
+
+.modal-option-icon svg {
+  font-size: clamp(30px, 5.5vw, 30px);
+}
+
+/* WhatsApp */
+
+.whatsapp-icon {
+  color: white;
+
+  background: radial-gradient(circle, #21c94b, #078c2d);
+}
+
+.whatsapp-icon svg {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+/* Call */
+
+.call-icon {
+  color: #00cfff;
+
+  background: radial-gradient(
+    circle,
+    rgba(0, 140, 255, 0.4),
+    rgba(0, 40, 100, 0.35)
+  );
+
+  border-color: #00cfff;
+
+  box-shadow:
+    0 0 9px #00cfff,
+    0 0 22px rgba(0, 207, 255, 0.5),
+    inset 0 0 12px rgba(0, 207, 255, 0.15);
+}
+
+/* =====================================================
+   CONTACT CARD TEXT
+===================================================== */
+
+.modal-option-card h3 {
+  margin: 0 0 8px;
+
+  color: #ffffff;
+
+  font-size: clamp(12px, 2.5vw, 20px);
+
+  font-weight: 800;
+
+  text-align: center;
+}
+
+.modal-option-card p {
+  margin: 0 0 18px;
+
+  color: #c1dce5;
+
+  font-size: clamp(9px, 1.5vw, 14px);
+
+  text-align: center;
+
+  line-height: 1.5;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.modal-action-button {
+  width: 100%;
+
+  max-width: 340px;
+
+  min-width: 0;
+
+  min-height: clamp(42px, 6vw, 50px);
+
+  padding: 8px clamp(8px, 1.5vw, 10px);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(5px, 1.2vw, 10px);
+
+  color: #00e5f5;
+
+  border: 2px solid #00e5f5;
+
+  border-radius: 40px;
+
+  background: rgba(0, 229, 245, 0.06);
+
+  box-shadow:
+    0 0 8px rgba(0, 229, 245, 0.4),
+    0 0 18px rgba(0, 229, 245, 0.2),
+    inset 0 0 12px rgba(0, 229, 245, 0.1);
+
+  font-size: clamp(9px, 2vw, 12px);
+
+  font-weight: 750;
+
+  cursor: pointer;
+}
+
+.modal-action-button span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.modal-action-button svg {
+  flex-shrink: 0;
+
+  font-size: clamp(12px, 2.5vw, 20px);
+
+  filter: drop-shadow(0 0 4px #00e5f5);
+}
+
+/* =====================================================
+   BOTTOM DIVIDER
+===================================================== */
+
+.modal-bottom-divider {
+  margin: clamp(10px, 1vw, 15px) 0 clamp(15px, 2vw, 18px);
+}
+
+.modal-bottom-divider span {
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+/* =====================================================
+   MODAL FOOTER
+===================================================== */
+
+.modal-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+}
+
+.modal-footer svg {
+  color: #00e5f5;
+
+  font-size: clamp(19px, 3vw, 23px);
+
+  filter: drop-shadow(0 0 7px #00e5f5);
+}
+
+.modal-footer p {
+  margin: 0;
+
+  color: #c4e0e8;
+
+  font-size: clamp(10px, 2vw, 14px);
+
+  text-align: center;
+}
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+   481px - 768px
+===================================================== */
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .contact-modal-paper {
+    width: calc(100% - 30px) !important;
+
+    max-height: calc(100dvh - 30px) !important;
+
+    margin: 15px !important;
+  }
+
+  .contact-modal {
+    padding: 35px 25px;
+  }
+
+  .modal-header {
+    gap: 16px;
+  }
+
+  .modal-header-icon {
+    width: 100px;
+  }
+
+  .modal-whatsapp-orbit {
+    width: 70px;
+  }
+
+  .modal-header-content h2 {
+    font-size: clamp(25px, 4.5vw, 35px);
+  }
+
+  .modal-header-content p {
+    font-size: 13px;
+  }
+
+  .modal-option-card {
+    min-height: 255px;
+  }
+
+  .modal-option-card h3 {
+    font-size: 21px;
+  }
+
+  .modal-option-card p {
+    font-size: 13px;
+  }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+   351px - 480px
+===================================================== */
+
+@media (max-width: 480px) {
+  .contact-modal-paper {
+    width: calc(90% - 20px) !important;
+
+    max-height: calc(100dvh - 20px) !important;
+
+    margin: 10px !important;
+  }
+
+  .contact-modal {
+    padding: 35px 13px 18px;
+
+    border-radius: 22px;
+  }
+
+  .modal-header {
+    gap: 10px;
+
+    padding-right: 32px;
+
+    margin-bottom: 15px;
+  }
+
+  .modal-header-icon {
+    width: 65px;
+  }
+
+  .modal-whatsapp-orbit {
+    width: 45px;
+
+    border-width: 2px;
+  }
+
+  .modal-whatsapp-orbit::before {
+    inset: -8px;
+  }
+
+  .modal-whatsapp-orbit::after {
+    inset: -14px;
+  }
+
+  .modal-header-divider {
+    height: 55px;
+  }
+
+  .modal-header-content h2 {
+    font-size: clamp(20px, 6vw, 27px);
+  }
+
+  .modal-header-content p {
+    font-size: 10px;
+  }
+
+  .modal-options {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 15px;
+  }
+
+  .modal-option-card {
+    min-height: 220px;
+
+    padding: 18px 12px;
+  }
+
+  .modal-option-icon {
+    width: 50px;
+  }
+
+  .modal-option-icon svg {
+    font-size: 25px;
+  }
+
+  .modal-option-card h3 {
+    font-size: 20px;
+  }
+
+  .modal-option-card p {
+    font-size: 12px;
+  }
+
+  .modal-action-button {
+    max-width: 260px;
+
+    min-height: 45px;
+
+    font-size: 13px;
+  }
+
+  .modal-bottom-divider {
+    margin: 25px 0 17px;
+  }
+}
+
+/* =====================================================
+   EXTRA SMALL MOBILE
+   320px - 350px
+===================================================== */
+
+@media (max-width: 350px) {
+  .contact-modal {
+    padding: 32px 10px 15px;
+  }
+
+  .modal-header {
+    gap: 8px;
+
+    padding-right: 28px;
+  }
+
+  .modal-header-icon {
+    width: 55px;
+  }
+
+  .modal-header-content h2 {
+    font-size: 19px;
+  }
+
+  .modal-header-content p {
+    font-size: 9px;
+  }
+
+  .modal-option-card {
+    min-height: 205px;
+
+    padding: 15px 10px;
+  }
+
+  .modal-action-button {
+    font-size: 12px;
+  }
+}
+
+/* =====================================================
+   LANDSCAPE MOBILE
+===================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .contact-modal-paper {
+    max-height: calc(100dvh - 16px) !important;
+
+    margin: 8px !important;
+  }
+
+  .contact-modal {
+    padding: 25px 30px 18px;
+  }
+
+  .modal-header {
+    margin-bottom: 12px;
+  }
+
+  .modal-header-icon {
+    width: 65px;
+  }
+
+  .modal-whatsapp-orbit {
+    width: 48px;
+  }
+
+  .modal-whatsapp-orbit svg {
+    font-size: 28px;
+  }
+
+  .modal-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modal-option-card {
+    min-height: 180px;
+  }
+
+  .modal-option-icon {
+    width: 45px;
+  }
+
+  .modal-option-icon svg {
+    font-size: 30px;
+  }
+
+  .modal-section-divider {
+    margin: 12px 0;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY & INTERACTION
+===================================================== */
+
+/* No hover animations or card lifting */
+
+.modal-option-card,
+.modal-action-button,
+.modal-close-button {
+  transition: none !important;
+}
+
+/* Keyboard focus visibility */
+
+.modal-action-button:focus-visible,
+.modal-close-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+/* Prevent unwanted horizontal scrolling */
+
+.contact-modal,
+.modal-header,
+.modal-options,
+.modal-option-card {
+  max-width: 100%;
+}
