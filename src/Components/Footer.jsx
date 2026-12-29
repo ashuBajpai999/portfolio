@@ -1,24 +1,19 @@
 import { useState } from "react";
-
 import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
 import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
 import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
-import YouTubeIcon from "@mui/icons-material/YouTube";
-import InstagramIcon from "@mui/icons-material/Instagram";
 import CopyrightRoundedIcon from "@mui/icons-material/CopyrightRounded";
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
-
 import ModelPopup from "./ModelPopup";
-
 import "../Assets/CSS/Footer.css";
 
 const Footer = () => {
   const [open, setOpen] = useState(false);
 
-  const email = "ashutoshbajpai512@gmail.com";
+  const email = import.meta.env.VITE_EMAIL;
 
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
@@ -96,7 +91,7 @@ const Footer = () => {
               className="footer-contact-button"
             >
               <MailOutlineRoundedIcon />
-              <span>{email}</span>
+              <span>ashu*********@****com</span>
             </a>
 
             <button
@@ -105,7 +100,7 @@ const Footer = () => {
               onClick={() => setOpen(true)}
             >
               <PhoneRoundedIcon />
-              <span>+91 8299582099</span>
+              <span>+91 ********99</span>
             </button>
           </div>
         </div>

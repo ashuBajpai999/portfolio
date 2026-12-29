@@ -9,7 +9,6 @@
 
 .contact-modal-backdrop {
   background: rgba(0, 5, 9, 0.88) !important;
-
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
 }
@@ -18,7 +17,7 @@
   width: min(1050px, calc(50% - 32px)) !important;
   max-width: 1050px !important;
 
-  max-height: calc(90dvh) !important;
+  max-height: calc(80dvh) !important;
 
   /* margin: 8px !important; */
 
@@ -30,9 +29,7 @@
   box-shadow: none !important;
 }
 
-/* =====================================================
-   MAIN MODAL CONTAINER
-===================================================== */
+/* #region MAIN MODAL CONTAINER */
 
 .contact-modal {
   position: relative;
@@ -70,6 +67,8 @@
   box-sizing: border-box;
 }
 
+/* #endregion */
+
 /* =====================================================
    GLASS REFLECTION
 ===================================================== */
@@ -92,9 +91,7 @@
   );
 }
 
-/* =====================================================
-   BORDER HOTSPOTS
-===================================================== */
+/* #region BORDER HOTSPOTS */
 
 .modal-border-effects {
   position: absolute;
@@ -127,16 +124,13 @@
 .spark-1 {
   top: -1px;
   left: 30%;
-
   width: clamp(15px, 3vw, 30px);
 }
 
 .spark-2 {
   top: -1px;
   right: 8%;
-
   width: clamp(20px, 4vw, 45px);
-  /* height: 3px; */
 }
 
 /* Left edge */
@@ -144,8 +138,6 @@
 .spark-3 {
   top: 50%;
   left: -1px;
-
-  /* width: 4px; */
   height: clamp(20px, 4vw, 35px);
 }
 
@@ -154,17 +146,13 @@
 .spark-4 {
   bottom: -1px;
   left: 45%;
-
   width: clamp(18px, 3.5vw, 35px);
-  /* height: 4px; */
 }
 
 .spark-5 {
   bottom: -1px;
   right: 15%;
-
   width: clamp(20px, 4vw, 40px);
-  /* height: 4px; */
 }
 
 /* Right edge */
@@ -172,10 +160,7 @@
 .spark-6 {
   top: 35%;
   right: -1px;
-
-  /* width: 4px; */
   height: clamp(20px, 4vw, 40px);
-
   box-shadow:
     0 0 3px 2px #ffffff,
     0 0 9px 4px #8b50ff,
@@ -185,18 +170,16 @@
 .spark-7 {
   bottom: 12%;
   left: -1px;
-
-  /* width: 4px; */
   height: 28px;
 }
 
 .spark-8 {
   top: 8%;
   right: -1px;
-
-  /* width: 4px; */
   height: 25px;
 }
+
+/* #endregion */
 
 /* =====================================================
    CLOSE BUTTON
@@ -260,7 +243,7 @@
   padding-right: clamp(35px, 5vw, 65px);
 }
 
-/* WhatsApp Orbit */
+/* #region WhatsApp Orbit */
 
 .modal-header-icon {
   width: 100%;
@@ -273,7 +256,7 @@
 .modal-whatsapp-orbit {
   position: relative;
 
-  width: clamp(48px, 9vw, 50px);
+  width: clamp(20px, 9vw, 50px);
   aspect-ratio: 1;
 
   display: grid;
@@ -281,7 +264,7 @@
 
   color: white;
 
-  border: 4px solid #00e5f5;
+  border: 3px solid #00e5f5;
   border-radius: 50%;
 
   background: radial-gradient(circle, #20cb45, #078d2e);
@@ -318,17 +301,19 @@
 }
 
 .modal-whatsapp-orbit svg {
-  font-size: clamp(17px, 5vw, 40px);
+  font-size: clamp(30px, 5vw, 30px);
 
   filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
 }
 
-/* Header vertical divider */
+/* #endregion */
+
+/* #region Header vertical divider */
 
 .modal-header-divider {
   width: 1px;
 
-  height: clamp(25px, 10vw, 50px);
+  height: clamp(25px, 10vw, 55px);
 
   background: #00e5f5;
 
@@ -337,7 +322,9 @@
     0 0 18px rgba(0, 229, 245, 0.5);
 }
 
-/* Header content */
+/* #endregion */
+
+/* #region Header content */
 
 .modal-header-content {
   min-width: 0;
@@ -368,14 +355,14 @@
 
   color: #c4e0e8;
 
-  font-size: clamp(9px, 1.8vw, 14px);
+  font-size: clamp(9px, 1vw, 12px);
 
   line-height: 1.5;
 }
 
-/* =====================================================
-   SECTION DIVIDER
-===================================================== */
+/* #endregion */
+
+/* #region SECTION DIVIDER */
 
 .modal-section-divider {
   position: relative;
@@ -430,9 +417,9 @@
   right: 25%;
 }
 
-/* =====================================================
-   CONTACT OPTIONS GRID
-===================================================== */
+/* #endregion */
+
+/* #region CONTACT OPTIONS GRID */
 
 .modal-options {
   display: grid;
@@ -442,9 +429,9 @@
   gap: clamp(12px, 2vw, 20px);
 }
 
-/* =====================================================
-   CONTACT CARDS
-===================================================== */
+/* #endregion */
+
+/* #region CONTACT CARDS */
 
 .modal-option-card {
   position: relative;
@@ -478,7 +465,9 @@
     inset 0 0 18px rgba(0, 229, 245, 0.08);
 }
 
-/* Bright card bottom hotspot */
+/* #endregion */
+
+/* #region Bright card bottom hotspot */
 
 .modal-option-card::before {
   content: "";
@@ -505,9 +494,9 @@
   z-index: 3;
 }
 
-/* =====================================================
-   CONTACT ICONS
-===================================================== */
+/* #endregion */
+
+/* #region CONTACT ICONS  */
 
 .modal-option-icon {
   width: clamp(20px, 9vw, 50px);
@@ -530,10 +519,12 @@
 }
 
 .modal-option-icon svg {
-  font-size: clamp(30px, 5.5vw, 30px);
+  font-size: clamp(30px, 5vw, 30px);
 }
 
-/* WhatsApp */
+/* #endregion */
+
+/* #region WhatsApp */
 
 .whatsapp-icon {
   color: white;
@@ -545,7 +536,9 @@
   filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
 }
 
-/* Call */
+/* #endregion */
+
+/* #region Call */
 
 .call-icon {
   color: #00cfff;
@@ -564,9 +557,9 @@
     inset 0 0 12px rgba(0, 207, 255, 0.15);
 }
 
-/* =====================================================
-   CONTACT CARD TEXT
-===================================================== */
+/* #endregion */
+
+/* #region CONTACT CARD TEXT */
 
 .modal-option-card h3 {
   margin: 0 0 8px;
@@ -592,9 +585,9 @@
   line-height: 1.5;
 }
 
-/* =====================================================
-   ACTION BUTTONS
-===================================================== */
+/* #endregion */
+
+/* #region ACTION BUTTONS */
 
 .modal-action-button {
   width: 100%;
@@ -648,9 +641,9 @@
   filter: drop-shadow(0 0 4px #00e5f5);
 }
 
-/* =====================================================
-   BOTTOM DIVIDER
-===================================================== */
+/* #endregion */
+
+/* #region BOTTOM DIVIDER */
 
 .modal-bottom-divider {
   margin: clamp(10px, 1vw, 15px) 0 clamp(15px, 2vw, 18px);
@@ -662,24 +655,20 @@
   transform: translate(-50%, -50%);
 }
 
-/* =====================================================
-   MODAL FOOTER
-===================================================== */
+/* #endregion */
+
+/* #region MODAL FOOTER */
 
 .modal-footer {
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 9px;
 }
 
 .modal-footer svg {
   color: #00e5f5;
-
   font-size: clamp(19px, 3vw, 23px);
-
   filter: drop-shadow(0 0 7px #00e5f5);
 }
 
@@ -693,10 +682,9 @@
   text-align: center;
 }
 
-/* =====================================================
-   TABLET RESPONSIVENESS
-   481px - 768px
-===================================================== */
+/* #endregion */
+
+/* #region TABLET RESPONSIVENESS 481px - 768px */
 
 @media (min-width: 481px) and (max-width: 768px) {
   .contact-modal-paper {
@@ -712,7 +700,8 @@
   }
 
   .modal-header {
-    gap: 16px;
+    gap: 20px;
+    place-items: center;
   }
 
   .modal-header-icon {
@@ -720,7 +709,7 @@
   }
 
   .modal-whatsapp-orbit {
-    width: 70px;
+    width: 50px;
   }
 
   .modal-header-content h2 {
@@ -744,41 +733,35 @@
   }
 }
 
-/* =====================================================
-   MOBILE RESPONSIVENESS
-   351px - 480px
-===================================================== */
+/* #endregion */
+
+/* #region MOBILE RESPONSIVENESS 351px - 480px */
 
 @media (max-width: 480px) {
   .contact-modal-paper {
     width: calc(90% - 20px) !important;
-
-    max-height: calc(100dvh - 20px) !important;
-
+    max-height: calc(100dvh) !important;
     margin: 10px !important;
   }
 
   .contact-modal {
-    padding: 35px 13px 18px;
-
+    padding: 25px 13px 18px;
     border-radius: 22px;
   }
 
   .modal-header {
-    gap: 10px;
-
+    gap: 12px;
+    place-items: center;
     padding-right: 32px;
-
-    margin-bottom: 15px;
+    margin-bottom: 5px;
   }
 
   .modal-header-icon {
-    width: 65px;
+    width: 80px;
   }
 
   .modal-whatsapp-orbit {
-    width: 45px;
-
+    width: 55px;
     border-width: 2px;
   }
 
@@ -804,14 +787,12 @@
 
   .modal-options {
     grid-template-columns: minmax(0, 1fr);
-
     gap: 15px;
   }
 
   .modal-option-card {
-    min-height: 220px;
-
-    padding: 18px 12px;
+    min-height: 210px;
+    padding: 10px 12px;
   }
 
   .modal-option-icon {
@@ -832,21 +813,18 @@
 
   .modal-action-button {
     max-width: 260px;
-
     min-height: 45px;
-
     font-size: 13px;
   }
 
   .modal-bottom-divider {
-    margin: 25px 0 17px;
+    margin: 15px 0 17px;
   }
 }
 
-/* =====================================================
-   EXTRA SMALL MOBILE
-   320px - 350px
-===================================================== */
+/* #endregion */
+
+/* #region EXTRA SMALL MOBILE 320px - 350px */
 
 @media (max-width: 350px) {
   .contact-modal {
@@ -882,9 +860,9 @@
   }
 }
 
-/* =====================================================
-   LANDSCAPE MOBILE
-===================================================== */
+/* #endregion */
+
+/* #region LANDSCAPE MOBILE */
 
 @media (max-height: 500px) and (orientation: landscape) {
   .contact-modal-paper {
@@ -910,7 +888,7 @@
   }
 
   .modal-whatsapp-orbit svg {
-    font-size: 28px;
+    font-size: 30px;
   }
 
   .modal-options {
@@ -933,6 +911,8 @@
     margin: 12px 0;
   }
 }
+
+/* #endregion */
 
 /* =====================================================
    ACCESSIBILITY & INTERACTION

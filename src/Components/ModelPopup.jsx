@@ -11,7 +11,7 @@ import Dialog from "@mui/material/Dialog";
 import "../Assets/CSS/ModelPopup.css";
 
 const ModelPopup = ({ open, onClose }) => {
-  const phoneNumber = "+918299582099";
+  const phoneNumber = import.meta.env.VITE_PHONE_NUMBER;
 
   const handleWhatsApp = () => {
     window.open(
